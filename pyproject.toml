@@ -5,10 +5,12 @@ description = "Sistemas simulados, diretório e verificador da empresa Nimbus"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
+    "google-adk[db]==2.2.0",
     "uvicorn",
-    "mcp>=1.20,<2",
+    "mcp>=1.30,<2",
     "pydantic",
     "httpx",
+    "sqlalchemy[asyncio]>=2,<3",
 ]
 
 [dependency-groups]
@@ -27,6 +29,7 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["nimbus", "esteira"]
 
 [tool.pytest.ini_options]
 testpaths = ["testes"]
